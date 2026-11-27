@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d14">
+<title>Highway Heat: Endless Police Escape</title>
+<!-- YouTube Playables SDK: must load before any game script. Absent outside YouTube; the game then uses local fallbacks. -->
+<script src="https://www.youtube.com/game_api/v1"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="stars">★☆☆☆☆</div>
+    <div id="score">0</div>
+    <div id="cashhud">$0</div>
+    <div id="nitro"><i id="nitrofill"></i></div>
+  </div>
+  <div id="toast"></div>
+  <button id="btnBrake" class="hidden" aria-label="Brake">BRAKE</button>
+
+  <section id="title" class="screen hidden">
+    <div class="wrap">
+      <h1>HIGHWAY<br><span>HEAT</span></h1>
+      <p class="sub">Endless police escape</p>
+      <button id="btnPlay" class="btn big">PLAY</button>
+      <div class="row">
+        <button id="btnGarage" class="btn alt">GARAGE</button>
+        <button id="btnMusic" class="btn alt">MUSIC: ON</button>
+      </div>
+      <div id="missions" class="panel small"></div>
+      <p id="bestline" class="note"></p>
+      <p class="note">Drag or ← → / A D to weave · Hold BRAKE (↓ / S / Space) to slow down</p>
+    </div>
+  </section>
+
+  <section id="garage" class="screen hidden">
+    <div class="wrap">
+      <h2>GARAGE</h2>
+      <div id="gCash" class="cashline">$0</div>
+      <div class="row nowrap">
+        <button id="gPrev" class="btn alt round" aria-label="Previous car">‹</button>
+        <canvas id="gc" width="240" height="280"></canvas>
+        <button id="gNext" class="btn alt round" aria-label="Next car">›</button>
+      </div>
+      <div id="gName" class="carname"></div>
+      <div class="stats">
+        <label>Handling<span class="bar"><i id="sH"></i></span></label>
+        <label>Top speed<span class="bar"><i id="sS"></i></span></label>
+        <label>Magnet<span class="bar"><i id="sM"></i></span></label>
+      </div>
+      <button id="gAction" class="btn big2">SELECT</button>
+      <button id="gBack" class="btn alt">BACK</button>
+    </div>
+  </section>
+
+  <section id="over" class="screen hidden">
+    <div class="wrap">
+      <div class="panel">
+        <h2 id="overTitle">BUSTED!</h2>
+        <div id="overStats"></div>
+        <button id="btnRevive" class="btn ad">WATCH AD: REVIVE + NITRO SHIELD</button>
+        <button id="btnDouble" class="btn ad">WATCH AD: 2X CASH</button>
+        <button id="btnAgain" class="btn big2">PLAY AGAIN</button>
+        <button id="btnMenu" class="btn alt">MENU</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="ytgame-wrapper.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
